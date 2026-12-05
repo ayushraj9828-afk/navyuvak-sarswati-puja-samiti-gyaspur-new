@@ -24,6 +24,9 @@ button{background:#a64b00;color:white;border:0;font-weight:bold}
 .hidden{display:none}
 .total{font-size:20px;font-weight:bold;color:green}
 footer{background:#803800;color:white;text-align:center;padding:20px}
+.gallery-img{width:100%;max-width:450px;border-radius:10px;margin-top:10px}
+.photo-card{background:white;padding:12px;margin:12px auto;
+max-width:500px;border-radius:12px;box-shadow:0 2px 8px #ddd}
 </style>
 </head>
 
@@ -40,6 +43,7 @@ footer{background:#803800;color:white;text-align:center;padding:20px}
 <a href="#about">समिति</a>
 <a href="#program">कार्यक्रम</a>
 <a href="#account">हिसाब</a>
+<a href="#gallery">फोटो गैलरी</a>
 <a href="#admin">Admin</a>
 </nav>
 
@@ -77,6 +81,23 @@ footer{background:#803800;color:white;text-align:center;padding:20px}
 <div class="box">
 <h3>हिसाब-किताब</h3>
 <div id="records">जानकारी लोड हो रही है...</div>
+</div>
+</section>
+
+<section id="gallery" style="background:#fff8dc;">
+<h2>📸 हमारी पूजा की फोटो गैलरी</h2>
+<p>नवयुवक सरस्वती पूजा समिति, ग्यासपुर</p>
+
+<div class="box hidden" id="galleryAdminBox">
+<h3>फोटो जोड़ें</h3>
+<input type="text" id="photoTitle" placeholder="फोटो का नाम">
+<input type="url" id="photoUrl" placeholder="फोटो का लिंक (URL)">
+<button onclick="saveGalleryPhoto()" id="photoSaveButton">फोटो सेव करें</button>
+<p id="galleryMessage"></p>
+</div>
+
+<div id="galleryPhotos">
+फोटो लोड हो रही हैं...
 </div>
 </section>
 
@@ -160,6 +181,7 @@ const adminEmail = "ayushraj9828@gmail.com";
 
 let isAdmin = false;
 let recordsData = new Map();
+let galleryData = new Map();
 
 window.login = async function(){
 
@@ -167,20 +189,16 @@ const email = document.getElementById("email").value.trim();
 const password = document.getElementById("password").value;
 
 try{
-
 if(email.toLowerCase() !== adminEmail){
 throw new Error("यह Admin Gmail नहीं है");
 }
 
 await signInWithEmailAndPassword(auth,email,password);
-
 document.getElementById("loginMessage").innerText = "";
 
 }catch(error){
-
 document.getElementById("loginMessage").innerText =
 "Login नहीं हुआ: " + error.message;
-
 }
 };
 
@@ -198,10 +216,14 @@ document.getElementById("loginBox")
 document.getElementById("adminBox")
 .classList.toggle("hidden",!isAdmin);
 
+document.getElementById("galleryAdminBox")
+.classList.toggle("hidden",!isAdmin);
+
 document.getElementById("adminEmail").innerText =
 isAdmin ? "लॉगिन: " + user.email : "";
 
 renderRecords();
+renderGallery();
 
 });
 
@@ -248,9 +270,7 @@ document.getElementById("saveMessage").innerText =
 "जानकारी सफलतापूर्वक सेव हो गई!";
 
 }catch(error){
-
 alert("सेव नहीं हुआ: " + error.message);
-
 }
 
 button.disabled = false;
@@ -336,14 +356,10 @@ if(button.dataset.action === "delete"){
 if(!confirm("क्या आप सच में यह हिसाब हटाना चाहते हैं?"))return;
 
 try{
-
 await deleteDoc(doc(db,"transactions",id));
 alert("हिसाब डिलीट हो गया!");
-
 }catch(error){
-
 alert("डिलीट नहीं हुआ: " + error.message);
-
 }
 
 }
@@ -369,6 +385,7 @@ const description = prompt("विवरण:",data.description || "");
 if(description === null)return;
 
 const amount = Number(prompt("राशि:",data.amount));
+
 if(!amount || amount <= 0){
 alert("सही राशि भरें");
 return;
@@ -390,50 +407,4 @@ amount:amount,
 date:date
 });
 
-alert("जानकारी अपडेट हो गई!");
-
-}catch(error){
-
-alert("अपडेट नहीं हुआ: " + error.message);
-
-}
-
-}
-
-});
-
-const q = query(
-collection(db,"transactions"),
-orderBy("date","desc")
-);
-
-onSnapshot(q,snapshot=>{
-
-recordsData.clear();
-
-snapshot.forEach(item=>{
-recordsData.set(item.id,item.data());
-});
-
-renderRecords();
-
-},error=>{
-
-document.getElementById("records").innerText =
-"हिसाब लोड नहीं हुआ: " + error.message;
-
-});
-
-</script>
-<section id="gallery" style="padding:30px 15px;text-align:center;background:#fff8dc;">
-  <h2 style="color:#b45309;">📸 हमारी पूजा की फोटो गैलरी</h2>
-  <p>नवयुवक सरस्वती पूजा समिति, ग्यासपुर</p>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;">
-    <div style="background:#ffe7a3;padding:35px 10px;border-radius:12px;">🌼<br>माँ सरस्वती</div>
-    <div style="background:#ffe7a3;padding:35px 10px;border-radius:12px;">🙏<br>पूजा समारोह</div>
-    <div style="background:#ffe7a3;padding:35px 10px;border-radius:12px;">🎉<br>सांस्कृतिक कार्यक्रम</div>
-  </div>
-</section>
-</body>
-</html>
+alert
