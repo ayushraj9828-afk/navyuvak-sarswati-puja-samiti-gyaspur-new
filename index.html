@@ -4,16 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>नवयुवक सरस्वती पूजा समिति, ग्यासपुर</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#fff8e7;color:#333}
-header{background:#ffb52e;text-align:center;padding:22px 10px;color:#713000}
+header{background:#ffb52e;text-align:center;padding:24px 10px;color:#713000}
+header h1{font-size:25px}
 nav{background:#803800;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:7px}
+nav a{color:white;text-decoration:none;margin:7px;font-weight:bold}
 section{padding:22px 12px;text-align:center}
 h2{color:#9b4200}
-.box{background:white;padding:16px;margin:12px auto;max-width:600px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
+.box{background:white;padding:16px;margin:12px auto;
+max-width:600px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+input,select,button{width:100%;padding:12px;margin:7px 0;
+border:1px solid #ccc;border-radius:7px;font-size:16px}
 button{background:#a64b00;color:white;border:0;font-weight:bold}
 .delete{background:#c62828}
 .edit{background:#18733a}
@@ -22,6 +26,7 @@ button{background:#a64b00;color:white;border:0;font-weight:bold}
 footer{background:#803800;color:white;text-align:center;padding:20px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -61,11 +66,14 @@ footer{background:#803800;color:white;text-align:center;padding:20px}
 
 <section id="account">
 <h2>दान एवं खर्च का विवरण</h2>
+
 <div class="box">
-<p class="total">कुल जमा: ₹<span id="totalDonation">0</span></p>
+<p class="total">शुरुआती राशि: ₹<span id="openingTotal">0</span></p>
+<p class="total">कुल चंदा: ₹<span id="totalDonation">0</span></p>
 <p class="total" style="color:red">कुल खर्च: ₹<span id="totalExpense">0</span></p>
 <h3>शेष राशि: ₹<span id="balance">0</span></h3>
 </div>
+
 <div class="box">
 <h3>हिसाब-किताब</h3>
 <div id="records">जानकारी लोड हो रही है...</div>
@@ -87,6 +95,7 @@ footer{background:#803800;color:white;text-align:center;padding:20px}
 <p id="adminEmail"></p>
 
 <select id="type">
+<option value="opening">शुरुआती राशि (Opening Balance)</option>
 <option value="donation">दान जमा</option>
 <option value="expense">खर्च</option>
 </select>
@@ -96,8 +105,9 @@ footer{background:#803800;color:white;text-align:center;padding:20px}
 <input type="number" id="amount" placeholder="राशि ₹">
 <input type="date" id="date">
 
-<button onclick="saveRecord()">जानकारी सेव करें</button>
+<button onclick="saveRecord()" id="saveButton">जानकारी सेव करें</button>
 <button onclick="logout()" style="background:#555">Logout</button>
+
 <p id="saveMessage"></p>
 </div>
 </section>
@@ -108,148 +118,313 @@ footer{background:#803800;color:white;text-align:center;padding:20px}
 </footer>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
-getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
-getFirestore,collection,addDoc,onSnapshot,query,orderBy,
-doc,updateDoc,deleteDoc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+getFirestore,
+collection,
+addDoc,
+onSnapshot,
+query,
+orderBy,
+doc,
+updateDoc,
+deleteDoc
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const firebaseConfig={
-apiKey:"AIzaSyDErrOiQhdFdkAt7nBjSCHcq-Uet8SDWeM",
-authDomain:"navyuvak-saraswati-puja-142f2.firebaseapp.com",
-projectId:"navyuvak-saraswati-puja-142f2",
-storageBucket:"navyuvak-saraswati-puja-142f2.firebasestorage.app",
-messagingSenderId:"1023816367681",
-appId:"1:1023816367681:web:9822012c87e32bfd8d90c0"
+const firebaseConfig = {
+apiKey: "AIzaSyDErrOiQhdFdkAt7nBjSCHcq-Uet8SDWeM",
+authDomain: "navyuvak-saraswati-puja-142f2.firebaseapp.com",
+projectId: "navyuvak-saraswati-puja-142f2",
+storageBucket: "navyuvak-saraswati-puja-142f2.firebasestorage.app",
+messagingSenderId: "1023816367681",
+appId: "1:1023816367681:web:9822012c87e32bfd8d90c0"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const adminEmail="ayushraj9828@gmail.com";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-let isAdmin=false;
+const adminEmail = "ayushraj9828@gmail.com";
 
-window.login=async()=>{
+let isAdmin = false;
+let recordsData = new Map();
+
+window.login = async function(){
+
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+
 try{
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-if(email.toLowerCase()!==adminEmail)throw Error("यह Admin Gmail नहीं है");
+
+if(email.toLowerCase() !== adminEmail){
+throw new Error("यह Admin Gmail नहीं है");
+}
+
 await signInWithEmailAndPassword(auth,email,password);
-}catch(e){
-document.getElementById("loginMessage").innerText="Login नहीं हुआ: "+e.message;
+
+document.getElementById("loginMessage").innerText = "";
+
+}catch(error){
+
+document.getElementById("loginMessage").innerText =
+"Login नहीं हुआ: " + error.message;
+
 }
 };
 
-window.logout=async()=>await signOut(auth);
+window.logout = async function(){
+await signOut(auth);
+};
 
 onAuthStateChanged(auth,user=>{
-isAdmin=!!(user&&user.email===adminEmail);
-document.getElementById("loginBox").classList.toggle("hidden",isAdmin);
-document.getElementById("adminBox").classList.toggle("hidden",!isAdmin);
-document.getElementById("adminEmail").innerText=isAdmin?"लॉगिन: "+user.email:"";
+
+isAdmin = !!(user && user.email === adminEmail);
+
+document.getElementById("loginBox")
+.classList.toggle("hidden",isAdmin);
+
+document.getElementById("adminBox")
+.classList.toggle("hidden",!isAdmin);
+
+document.getElementById("adminEmail").innerText =
+isAdmin ? "लॉगिन: " + user.email : "";
+
+renderRecords();
+
 });
 
-document.getElementById("date").value=new Date().toISOString().split("T")[0];
+document.getElementById("date").value =
+new Date().toISOString().split("T")[0];
 
-window.saveRecord=async()=>{
-if(!isAdmin){alert("पहले Admin Login करें");return;}
+window.saveRecord = async function(){
 
-const type=document.getElementById("type").value;
-const person=document.getElementById("person").value.trim();
-const description=document.getElementById("description").value.trim();
-const amount=Number(document.getElementById("amount").value);
-const date=document.getElementById("date").value;
-
-if(!amount||amount<=0||!date){alert("सही राशि और तारीख भरें");return;}
-
-try{
-await addDoc(collection(db,"transactions"),{
-type,person,description,amount,date,createdAt:new Date().toISOString()
-});
-document.getElementById("person").value="";
-document.getElementById("description").value="";
-document.getElementById("amount").value="";
-document.getElementById("saveMessage").innerText="जानकारी सेव हो गई!";
-}catch(e){alert("सेव नहीं हुआ: "+e.message);}
-};
-
-function safe(s){
-return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+if(!isAdmin){
+alert("पहले Admin Login करें");
+return;
 }
 
-window.editRecord=async(id,person,description,amount,date)=>{
-if(!isAdmin){alert("Admin Login जरूरी है");return;}
+const type = document.getElementById("type").value;
+const person = document.getElementById("person").value.trim();
+const description = document.getElementById("description").value.trim();
+const amount = Number(document.getElementById("amount").value);
+const date = document.getElementById("date").value;
 
-const p=prompt("व्यक्ति का नाम:",person);
-if(p===null)return;
-const d=prompt("विवरण:",description);
-if(d===null)return;
-const a=prompt("राशि:",amount);
-if(a===null)return;
-const dt=prompt("तारीख (YYYY-MM-DD):",date);
-if(dt===null)return;
+if(!amount || amount <= 0 || !date){
+alert("सही राशि और तारीख भरें");
+return;
+}
 
-const value=Number(a);
-if(!value||value<=0||!dt){alert("सही जानकारी भरें");return;}
+const button = document.getElementById("saveButton");
+button.disabled = true;
 
 try{
-await updateDoc(doc(db,"transactions",id),{
-person:p,description:d,amount:value,date:dt
+
+await addDoc(collection(db,"transactions"),{
+type:type,
+person:person,
+description:description,
+amount:amount,
+date:date,
+createdAt:new Date().toISOString()
 });
-alert("जानकारी अपडेट हो गई!");
-}catch(e){alert("अपडेट नहीं हुआ: "+e.message);}
+
+document.getElementById("person").value = "";
+document.getElementById("description").value = "";
+document.getElementById("amount").value = "";
+
+document.getElementById("saveMessage").innerText =
+"जानकारी सफलतापूर्वक सेव हो गई!";
+
+}catch(error){
+
+alert("सेव नहीं हुआ: " + error.message);
+
+}
+
+button.disabled = false;
 };
 
-window.deleteRecord=async(id)=>{
-if(!isAdmin){alert("Admin Login जरूरी है");return;}
+function escapeHTML(value){
+
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char]));
+
+}
+
+function renderRecords(){
+
+let opening = 0;
+let donation = 0;
+let expense = 0;
+let html = "";
+
+const list = [...recordsData.entries()]
+.sort((a,b)=>(b[1].date || "").localeCompare(a[1].date || ""));
+
+list.forEach(([id,d])=>{
+
+const amount = Number(d.amount) || 0;
+
+if(d.type === "opening") opening += amount;
+if(d.type === "donation") donation += amount;
+if(d.type === "expense") expense += amount;
+
+let typeName =
+d.type === "opening" ? "शुरुआती राशि" :
+d.type === "donation" ? "दान जमा" : "खर्च";
+
+html += `
+<div class="box">
+<b>${typeName}</b>
+<p>नाम: ${escapeHTML(d.person || "-")}</p>
+<p>विवरण: ${escapeHTML(d.description || "-")}</p>
+<p>राशि: ₹${amount}</p>
+<p>तारीख: ${escapeHTML(d.date || "-")}</p>
+
+${isAdmin ? `
+<button class="edit" data-action="edit" data-id="${escapeHTML(id)}">Edit</button>
+<button class="delete" data-action="delete" data-id="${escapeHTML(id)}">Delete</button>
+` : ""}
+
+</div>
+`;
+
+});
+
+document.getElementById("openingTotal").innerText = opening;
+document.getElementById("totalDonation").innerText = donation;
+document.getElementById("totalExpense").innerText = expense;
+
+document.getElementById("balance").innerText =
+opening + donation - expense;
+
+document.getElementById("records").innerHTML =
+html || "अभी कोई हिसाब नहीं है।";
+
+}
+
+document.getElementById("records").addEventListener("click",async event=>{
+
+const button = event.target.closest("button[data-action]");
+
+if(!button || !isAdmin)return;
+
+const id = button.dataset.id;
+const data = recordsData.get(id);
+
+if(!data)return;
+
+if(button.dataset.action === "delete"){
+
 if(!confirm("क्या आप सच में यह हिसाब हटाना चाहते हैं?"))return;
 
 try{
+
 await deleteDoc(doc(db,"transactions",id));
 alert("हिसाब डिलीट हो गया!");
-}catch(e){alert("डिलीट नहीं हुआ: "+e.message);}
-};
 
-const q=query(collection(db,"transactions"),orderBy("date","desc"));
+}catch(error){
+
+alert("डिलीट नहीं हुआ: " + error.message);
+
+}
+
+}
+
+if(button.dataset.action === "edit"){
+
+const newType = prompt(
+"प्रकार लिखें: opening, donation या expense",
+data.type
+);
+
+if(newType === null)return;
+
+if(!["opening","donation","expense"].includes(newType)){
+alert("गलत प्रकार।");
+return;
+}
+
+const person = prompt("व्यक्ति का नाम:",data.person || "");
+if(person === null)return;
+
+const description = prompt("विवरण:",data.description || "");
+if(description === null)return;
+
+const amount = Number(prompt("राशि:",data.amount));
+if(!amount || amount <= 0){
+alert("सही राशि भरें");
+return;
+}
+
+const date = prompt("तारीख (YYYY-MM-DD):",data.date || "");
+if(date === null || !date.trim()){
+alert("सही तारीख भरें");
+return;
+}
+
+try{
+
+await updateDoc(doc(db,"transactions",id),{
+type:newType,
+person:person,
+description:description,
+amount:amount,
+date:date
+});
+
+alert("जानकारी अपडेट हो गई!");
+
+}catch(error){
+
+alert("अपडेट नहीं हुआ: " + error.message);
+
+}
+
+}
+
+});
+
+const q = query(
+collection(db,"transactions"),
+orderBy("date","desc")
+);
 
 onSnapshot(q,snapshot=>{
-let donation=0,expense=0,html="";
+
+recordsData.clear();
 
 snapshot.forEach(item=>{
-const d=item.data();
-if(d.type==="donation")donation+=Number(d.amount);
-if(d.type==="expense")expense+=Number(d.amount);
-
-html+=`
-<div class="box">
-<b>${d.type==="donation"?"दान जमा":"खर्च"}</b>
-<p>नाम: ${safe(d.person||"-")}</p>
-<p>विवरण: ${safe(d.description||"-")}</p>
-<p>राशि: ₹${Number(d.amount)||0}</p>
-<p>तारीख: ${safe(d.date||"-")}</p>
-${isAdmin?`
-<button class="edit" onclick="editRecord('${item.id}',${JSON.stringify(d.person||"")},${JSON.stringify(d.description||"")},${Number(d.amount)||0},'${safe(d.date||"")}')">Edit</button>
-<button class="delete" onclick="deleteRecord('${item.id}')">Delete</button>
-`:""}
-</div>`;
+recordsData.set(item.id,item.data());
 });
 
-document.getElementById("totalDonation").innerText=donation;
-document.getElementById("totalExpense").innerText=expense;
-document.getElementById("balance").innerText=donation-expense;
-document.getElementById("records").innerHTML=html||"अभी कोई हिसाब नहीं है।";
+renderRecords();
 
 },error=>{
-document.getElementById("records").innerText="हिसाब लोड नहीं हुआ: "+error.message;
+
+document.getElementById("records").innerText =
+"हिसाब लोड नहीं हुआ: " + error.message;
+
 });
+
 </script>
+
 </body>
 </html>
