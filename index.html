@@ -407,4 +407,214 @@ amount:amount,
 date:date
 });
 
-alert
+alert("जानकारी अपडेट हो गई!");
+
+}catch(error){
+alert("अपडेट नहीं हुआ: " + error.message);
+}
+
+}
+
+});
+
+const q = query(
+collection(db,"transactions"),
+orderBy("date","desc")
+);
+
+onSnapshot(q,snapshot=>{
+
+recordsData.clear();
+
+snapshot.forEach(item=>{
+recordsData.set(item.id,item.data());
+});
+
+renderRecords();
+
+},error=>{
+
+document.getElementById("records").innerText =
+"हिसाब लोड नहीं हुआ: " + error.message;
+
+});
+
+// PHOTO GALLERY
+
+window.saveGalleryPhoto = async function(){
+
+if(!isAdmin){
+alert("पहले Admin Login करें");
+return;
+}
+
+const title = document.getElementById("photoTitle").value.trim();
+const url = document.getElementById("photoUrl").value.trim();
+
+if(!title || !url){
+alert("फोटो का नाम और लिंक भरें");
+return;
+}
+
+try{
+
+const parsedUrl = new URL(url);
+
+if(!["http:","https:"].includes(parsedUrl.protocol)){
+throw new Error("फोटो का सही लिंक डालें");
+}
+
+const button = document.getElementById("photoSaveButton");
+button.disabled = true;
+
+await addDoc(collection(db,"gallery"),{
+title:title,
+url:url,
+createdAt:new Date().toISOString()
+});
+
+document.getElementById("photoTitle").value = "";
+document.getElementById("photoUrl").value = "";
+document.getElementById("galleryMessage").innerText =
+"फोटो सफलतापूर्वक जुड़ गई!";
+
+button.disabled = false;
+
+}catch(error){
+
+document.getElementById("galleryMessage").innerText =
+"फोटो सेव नहीं हुई: " + error.message;
+
+document.getElementById("photoSaveButton").disabled = false;
+
+}
+
+};
+
+function renderGallery(){
+
+let html = "";
+
+const list = [...galleryData.entries()];
+
+list.reverse().forEach(([id,data])=>{
+
+const safeUrl = escapeHTML(data.url);
+const safeTitle = escapeHTML(data.title);
+
+html += `
+<div class="photo-card">
+
+<h3>${safeTitle}</h3>
+
+<img
+class="gallery-img"
+src="${safeUrl}"
+alt="${safeTitle}"
+loading="lazy"
+onerror="this.alt='फोटो नहीं खुल रही है';this.style.display='none';"
+>
+
+${isAdmin ? `
+<button class="edit" data-gallery-action="edit" data-id="${escapeHTML(id)}">
+फोटो Edit करें
+</button>
+
+<button class="delete" data-gallery-action="delete" data-id="${escapeHTML(id)}">
+फोटो Delete करें
+</button>
+` : ""}
+
+</div>
+`;
+
+});
+
+document.getElementById("galleryPhotos").innerHTML =
+html || "<p>अभी कोई फोटो नहीं जोड़ी गई है।</p>";
+
+}
+
+document.getElementById("galleryPhotos").addEventListener("click",async event=>{
+
+const button = event.target.closest("button[data-gallery-action]");
+
+if(!button || !isAdmin)return;
+
+const id = button.dataset.id;
+const data = galleryData.get(id);
+
+if(!data)return;
+
+if(button.dataset.galleryAction === "delete"){
+
+if(!confirm("क्या आप यह फोटो डिलीट करना चाहते हैं?"))return;
+
+try{
+
+await deleteDoc(doc(db,"gallery",id));
+alert("फोटो डिलीट हो गई!");
+
+}catch(error){
+alert("फोटो डिलीट नहीं हुई: " + error.message);
+}
+
+}
+
+if(button.dataset.galleryAction === "edit"){
+
+const title = prompt("फोटो का नाम:",data.title || "");
+if(title === null)return;
+
+const url = prompt("फोटो का नया लिंक:",data.url || "");
+if(url === null)return;
+
+try{
+
+const parsedUrl = new URL(url);
+
+if(!["http:","https:"].includes(parsedUrl.protocol)){
+throw new Error("सही फोटो लिंक डालें");
+}
+
+await updateDoc(doc(db,"gallery",id),{
+title:title.trim(),
+url:url.trim()
+});
+
+alert("फोटो अपडेट हो गई!");
+
+}catch(error){
+alert("अपडेट नहीं हुआ: " + error.message);
+}
+
+}
+
+});
+
+const galleryQuery = query(
+collection(db,"gallery"),
+orderBy("createdAt","desc")
+);
+
+onSnapshot(galleryQuery,snapshot=>{
+
+galleryData.clear();
+
+snapshot.forEach(item=>{
+galleryData.set(item.id,item.data());
+});
+
+renderGallery();
+
+},error=>{
+
+document.getElementById("galleryPhotos").innerText =
+"फोटो लोड नहीं हुई: " + error.message;
+
+});
+
+</script>
+
+</body>
+</html>
