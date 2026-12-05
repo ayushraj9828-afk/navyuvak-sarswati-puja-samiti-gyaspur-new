@@ -11,22 +11,20 @@ body{margin:0;font-family:Arial;background:#fff8e7;color:#333}
 header{background:#ffb52e;text-align:center;padding:24px 10px;color:#713000}
 header h1{font-size:25px}
 nav{background:#803800;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:7px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:7px;font-weight:bold;display:inline-block}
 section{padding:22px 12px;text-align:center}
 h2{color:#9b4200}
-.box{background:white;padding:16px;margin:12px auto;
-max-width:600px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-input,select,button{width:100%;padding:12px;margin:7px 0;
-border:1px solid #ccc;border-radius:7px;font-size:16px}
-button{background:#a64b00;color:white;border:0;font-weight:bold}
+.box{background:white;padding:16px;margin:12px auto;max-width:600px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{background:#a64b00;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
 .delete{background:#c62828}
 .edit{background:#18733a}
-.hidden{display:none}
+.hidden{display:none!important}
 .total{font-size:20px;font-weight:bold;color:green}
 footer{background:#803800;color:white;text-align:center;padding:20px}
 .gallery-img{width:100%;max-width:450px;border-radius:10px;margin-top:10px}
-.photo-card{background:white;padding:12px;margin:12px auto;
-max-width:500px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.photo-card{background:white;padding:12px;margin:12px auto;max-width:500px;border-radius:12px;box-shadow:0 2px 8px #ddd}
 </style>
 </head>
 
@@ -84,21 +82,19 @@ max-width:500px;border-radius:12px;box-shadow:0 2px 8px #ddd}
 </div>
 </section>
 
-<section id="gallery" style="background:#fff8dc;">
+<section id="gallery" style="background:#fff8dc">
 <h2>📸 हमारी पूजा की फोटो गैलरी</h2>
 <p>नवयुवक सरस्वती पूजा समिति, ग्यासपुर</p>
 
 <div class="box hidden" id="galleryAdminBox">
 <h3>फोटो जोड़ें</h3>
 <input type="text" id="photoTitle" placeholder="फोटो का नाम">
-<input type="url" id="photoUrl" placeholder="फोटो का लिंक (URL)">
-<button onclick="saveGalleryPhoto()" id="photoSaveButton">फोटो सेव करें</button>
+<input type="url" id="photoUrl" placeholder="फोटो का सीधा लिंक">
+<button id="photoSaveButton">फोटो सेव करें</button>
 <p id="galleryMessage"></p>
 </div>
 
-<div id="galleryPhotos">
-फोटो लोड हो रही हैं...
-</div>
+<div id="galleryPhotos">फोटो लोड हो रही हैं...</div>
 </section>
 
 <section id="admin">
@@ -107,7 +103,7 @@ max-width:500px;border-radius:12px;box-shadow:0 2px 8px #ddd}
 <div class="box" id="loginBox">
 <input type="email" id="email" placeholder="Admin Gmail">
 <input type="password" id="password" placeholder="Password">
-<button onclick="login()">Login करें</button>
+<button id="loginButton">Login करें</button>
 <p id="loginMessage"></p>
 </div>
 
@@ -116,7 +112,7 @@ max-width:500px;border-radius:12px;box-shadow:0 2px 8px #ddd}
 <p id="adminEmail"></p>
 
 <select id="type">
-<option value="opening">शुरुआती राशि (Opening Balance)</option>
+<option value="opening">शुरुआती राशि</option>
 <option value="donation">दान जमा</option>
 <option value="expense">खर्च</option>
 </select>
@@ -126,10 +122,10 @@ max-width:500px;border-radius:12px;box-shadow:0 2px 8px #ddd}
 <input type="number" id="amount" placeholder="राशि ₹">
 <input type="date" id="date">
 
-<button onclick="saveRecord()" id="saveButton">जानकारी सेव करें</button>
-<button onclick="logout()" style="background:#555">Logout</button>
-
+<button id="saveButton">जानकारी सेव करें</button>
 <p id="saveMessage"></p>
+
+<button id="logoutButton" style="background:#555">Logout</button>
 </div>
 </section>
 
@@ -183,101 +179,9 @@ let isAdmin = false;
 let recordsData = new Map();
 let galleryData = new Map();
 
-window.login = async function(){
-
-const email = document.getElementById("email").value.trim();
-const password = document.getElementById("password").value;
-
-try{
-if(email.toLowerCase() !== adminEmail){
-throw new Error("यह Admin Gmail नहीं है");
-}
-
-await signInWithEmailAndPassword(auth,email,password);
-document.getElementById("loginMessage").innerText = "";
-
-}catch(error){
-document.getElementById("loginMessage").innerText =
-"Login नहीं हुआ: " + error.message;
-}
-};
-
-window.logout = async function(){
-await signOut(auth);
-};
-
-onAuthStateChanged(auth,user=>{
-
-isAdmin = !!(user && user.email === adminEmail);
-
-document.getElementById("loginBox")
-.classList.toggle("hidden",isAdmin);
-
-document.getElementById("adminBox")
-.classList.toggle("hidden",!isAdmin);
-
-document.getElementById("galleryAdminBox")
-.classList.toggle("hidden",!isAdmin);
-
-document.getElementById("adminEmail").innerText =
-isAdmin ? "लॉगिन: " + user.email : "";
-
-renderRecords();
-renderGallery();
-
-});
-
-document.getElementById("date").value =
-new Date().toISOString().split("T")[0];
-
-window.saveRecord = async function(){
-
-if(!isAdmin){
-alert("पहले Admin Login करें");
-return;
-}
-
-const type = document.getElementById("type").value;
-const person = document.getElementById("person").value.trim();
-const description = document.getElementById("description").value.trim();
-const amount = Number(document.getElementById("amount").value);
-const date = document.getElementById("date").value;
-
-if(!amount || amount <= 0 || !date){
-alert("सही राशि और तारीख भरें");
-return;
-}
-
-const button = document.getElementById("saveButton");
-button.disabled = true;
-
-try{
-
-await addDoc(collection(db,"transactions"),{
-type:type,
-person:person,
-description:description,
-amount:amount,
-date:date,
-createdAt:new Date().toISOString()
-});
-
-document.getElementById("person").value = "";
-document.getElementById("description").value = "";
-document.getElementById("amount").value = "";
-
-document.getElementById("saveMessage").innerText =
-"जानकारी सफलतापूर्वक सेव हो गई!";
-
-}catch(error){
-alert("सेव नहीं हुआ: " + error.message);
-}
-
-button.disabled = false;
-};
+const $ = id => document.getElementById(id);
 
 function escapeHTML(value){
-
 return String(value ?? "").replace(/[&<>"']/g,char=>({
 "&":"&amp;",
 "<":"&lt;",
@@ -285,8 +189,130 @@ return String(value ?? "").replace(/[&<>"']/g,char=>({
 '"':"&quot;",
 "'":"&#39;"
 }[char]));
+}
+
+// LOGIN
+
+$("loginButton").addEventListener("click",async()=>{
+
+const email = $("email").value.trim();
+const password = $("password").value;
+
+if(!email || !password){
+$("loginMessage").innerText = "Gmail और Password भरें।";
+return;
+}
+
+const button = $("loginButton");
+button.disabled = true;
+$("loginMessage").innerText = "Login हो रहा है...";
+
+try{
+
+if(email.toLowerCase() !== adminEmail){
+throw new Error("यह Admin Gmail नहीं है।");
+}
+
+await signInWithEmailAndPassword(auth,email,password);
+
+$("loginMessage").innerText = "Login सफल हुआ!";
+
+}catch(error){
+
+$("loginMessage").innerText =
+"Login नहीं हुआ: " + error.message;
 
 }
+
+button.disabled = false;
+
+});
+
+// LOGOUT
+
+$("logoutButton").addEventListener("click",async()=>{
+
+try{
+await signOut(auth);
+}catch(error){
+alert(error.message);
+}
+
+});
+
+// AUTH STATUS
+
+onAuthStateChanged(auth,user=>{
+
+isAdmin = !!(user && user.email === adminEmail);
+
+$("loginBox").classList.toggle("hidden",isAdmin);
+$("adminBox").classList.toggle("hidden",!isAdmin);
+$("galleryAdminBox").classList.toggle("hidden",!isAdmin);
+
+$("adminEmail").innerText =
+isAdmin ? "लॉगिन: " + user.email : "";
+
+renderRecords();
+renderGallery();
+
+});
+
+// DATE
+
+$("date").value = new Date().toISOString().split("T")[0];
+
+// SAVE ACCOUNT RECORD
+
+$("saveButton").addEventListener("click",async()=>{
+
+if(!isAdmin){
+alert("पहले Admin Login करें");
+return;
+}
+
+const type = $("type").value;
+const person = $("person").value.trim();
+const description = $("description").value.trim();
+const amount = Number($("amount").value);
+const date = $("date").value;
+
+if(!amount || amount <= 0 || !date){
+alert("सही राशि और तारीख भरें");
+return;
+}
+
+const button = $("saveButton");
+button.disabled = true;
+
+try{
+
+await addDoc(collection(db,"transactions"),{
+type,
+person,
+description,
+amount,
+date,
+createdAt:new Date().toISOString()
+});
+
+$("person").value = "";
+$("description").value = "";
+$("amount").value = "";
+
+$("saveMessage").innerText = "जानकारी सेव हो गई!";
+
+}catch(error){
+
+alert("सेव नहीं हुआ: " + error.message);
+
+}
+
+button.disabled = false;
+
+});
+
+// SHOW ACCOUNT RECORDS
 
 function renderRecords(){
 
@@ -306,7 +332,7 @@ if(d.type === "opening") opening += amount;
 if(d.type === "donation") donation += amount;
 if(d.type === "expense") expense += amount;
 
-let typeName =
+const typeName =
 d.type === "opening" ? "शुरुआती राशि" :
 d.type === "donation" ? "दान जमा" : "खर्च";
 
@@ -328,19 +354,18 @@ ${isAdmin ? `
 
 });
 
-document.getElementById("openingTotal").innerText = opening;
-document.getElementById("totalDonation").innerText = donation;
-document.getElementById("totalExpense").innerText = expense;
+$("openingTotal").innerText = opening;
+$("totalDonation").innerText = donation;
+$("totalExpense").innerText = expense;
+$("balance").innerText = opening + donation - expense;
 
-document.getElementById("balance").innerText =
-opening + donation - expense;
-
-document.getElementById("records").innerHTML =
-html || "अभी कोई हिसाब नहीं है।";
+$("records").innerHTML = html || "अभी कोई हिसाब नहीं है।";
 
 }
 
-document.getElementById("records").addEventListener("click",async event=>{
+// ACCOUNT EDIT AND DELETE
+
+$("records").addEventListener("click",async event=>{
 
 const button = event.target.closest("button[data-action]");
 
@@ -392,6 +417,7 @@ return;
 }
 
 const date = prompt("तारीख (YYYY-MM-DD):",data.date || "");
+
 if(date === null || !date.trim()){
 alert("सही तारीख भरें");
 return;
@@ -401,10 +427,226 @@ try{
 
 await updateDoc(doc(db,"transactions",id),{
 type:newType,
-person:person,
-description:description,
-amount:amount,
-date:date
+person,
+description,
+amount,
+date
 });
 
-alert
+alert("जानकारी अपडेट हो गई!");
+
+}catch(error){
+alert("अपडेट नहीं हुआ: " + error.message);
+}
+
+}
+
+});
+
+// LOAD TRANSACTIONS
+
+onSnapshot(
+query(collection(db,"transactions"),orderBy("date","desc")),
+snapshot=>{
+
+recordsData.clear();
+
+snapshot.forEach(item=>{
+recordsData.set(item.id,item.data());
+});
+
+renderRecords();
+
+},
+error=>{
+
+$("records").innerText =
+"हिसाब लोड नहीं हुआ: " + error.message;
+
+});
+
+// SAVE GALLERY PHOTO
+
+$("photoSaveButton").addEventListener("click",async()=>{
+
+if(!isAdmin){
+alert("पहले Admin Login करें");
+return;
+}
+
+const title = $("photoTitle").value.trim();
+const url = $("photoUrl").value.trim();
+
+if(!title || !url){
+alert("फोटो का नाम और लिंक भरें");
+return;
+}
+
+let parsedUrl;
+
+try{
+parsedUrl = new URL(url);
+}catch(error){
+alert("सही फोटो लिंक डालें");
+return;
+}
+
+if(!["https:","http:"].includes(parsedUrl.protocol)){
+alert("सही फोटो लिंक डालें");
+return;
+}
+
+const button = $("photoSaveButton");
+button.disabled = true;
+
+try{
+
+await addDoc(collection(db,"gallery"),{
+title,
+url,
+createdAt:new Date().toISOString()
+});
+
+$("photoTitle").value = "";
+$("photoUrl").value = "";
+
+$("galleryMessage").innerText = "फोटो सफलतापूर्वक जुड़ गई!";
+
+}catch(error){
+
+$("galleryMessage").innerText =
+"फोटो सेव नहीं हुई: " + error.message;
+
+}
+
+button.disabled = false;
+
+});
+
+// SHOW GALLERY
+
+function renderGallery(){
+
+let html = "";
+
+const list = [...galleryData.entries()];
+
+list.reverse().forEach(([id,data])=>{
+
+html += `
+<div class="photo-card">
+<h3>${escapeHTML(data.title)}</h3>
+
+<img
+class="gallery-img"
+src="${escapeHTML(data.url)}"
+alt="${escapeHTML(data.title)}"
+loading="lazy"
+onerror="this.alt='फोटो नहीं खुल रही है';this.style.display='none';"
+>
+
+${isAdmin ? `
+<button class="edit" data-gallery-action="edit" data-id="${escapeHTML(id)}">
+फोटो Edit करें
+</button>
+
+<button class="delete" data-gallery-action="delete" data-id="${escapeHTML(id)}">
+फोटो Delete करें
+</button>
+` : ""}
+
+</div>
+`;
+
+});
+
+$("galleryPhotos").innerHTML =
+html || "<p>अभी कोई फोटो नहीं जोड़ी गई है।</p>";
+
+}
+
+// GALLERY EDIT AND DELETE
+
+$("galleryPhotos").addEventListener("click",async event=>{
+
+const button = event.target.closest("button[data-gallery-action]");
+
+if(!button || !isAdmin)return;
+
+const id = button.dataset.id;
+const data = galleryData.get(id);
+
+if(!data)return;
+
+if(button.dataset.galleryAction === "delete"){
+
+if(!confirm("क्या आप यह फोटो डिलीट करना चाहते हैं?"))return;
+
+try{
+
+await deleteDoc(doc(db,"gallery",id));
+alert("फोटो डिलीट हो गई!");
+
+}catch(error){
+alert("फोटो डिलीट नहीं हुई: " + error.message);
+}
+
+}
+
+if(button.dataset.galleryAction === "edit"){
+
+const title = prompt("फोटो का नाम:",data.title || "");
+if(title === null)return;
+
+const url = prompt("फोटो का नया लिंक:",data.url || "");
+if(url === null)return;
+
+try{
+
+const parsedUrl = new URL(url.trim());
+
+if(!["https:","http:"].includes(parsedUrl.protocol)){
+throw new Error("सही फोटो लिंक डालें");
+}
+
+await updateDoc(doc(db,"gallery",id),{
+title:title.trim(),
+url:url.trim()
+});
+
+alert("फोटो अपडेट हो गई!");
+
+}catch(error){
+alert("अपडेट नहीं हुआ: " + error.message);
+}
+
+}
+
+});
+
+// LOAD GALLERY
+
+onSnapshot(
+query(collection(db,"gallery"),orderBy("createdAt","desc")),
+snapshot=>{
+
+galleryData.clear();
+
+snapshot.forEach(item=>{
+galleryData.set(item.id,item.data());
+});
+
+renderGallery();
+
+},
+error=>{
+
+$("galleryPhotos").innerText =
+"फोटो लोड नहीं हुई: " + error.message;
+
+});
+
+</script>
+
+</body>
+</html>
