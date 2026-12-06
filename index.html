@@ -1,78 +1,242 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
- <meta name="google-site-verification" content="CZ_svD29Fuh4TpYLYrSMBKrKPblw5oisbFR3Xg_aYbY" />
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="CZ_svD29Fuh4TpYLYrSMBKrKPblw5oisbFR3Xg_aYbY">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>नवयुवक सरस्वती पूजा समिति, ग्यासपुर</title>
+<title>नवयुवक सरस्वती पूजा समिति,ग्राम पंचायत ग्यासपुर</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff8e8;color:#333}
-header{background:#e88900;color:white;text-align:center;padding:25px 10px}
-header h1{margin:5px;font-size:25px}
-header p{margin:8px}
-nav{background:#9b3d00;padding:12px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;font-weight:bold;display:inline-block}
-.container{max-width:900px;margin:auto;padding:15px}
-.card{background:white;padding:18px;margin:15px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
-h2{color:#a64b00}
-input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
-button{background:#e88900;color:white;border:0;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
-.delete{background:#c62828}.edit{background:#1976d2}.logout{background:#555}
-.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.box{background:#fff0cc;padding:15px;border-radius:10px;text-align:center}
-.box h3{margin:5px;color:#9b3d00}.box p{font-size:22px;font-weight:bold;margin:8px}
-.item{border-bottom:1px solid #ddd;padding:12px 0}
-.item img{width:100%;max-height:280px;object-fit:contain;border-radius:8px}
-.small{font-size:13px;color:#666}.hidden{display:none}
-footer{background:#9b3d00;color:white;text-align:center;padding:20px;margin-top:25px}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8e8;color:#39230e}
+header{background:linear-gradient(120deg,#612000,#bd6100,#f5b942);color:white;text-align:center;padding:25px 12px}
+header h1{font-size:26px}
+nav{background:#642500;display:flex;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:1000}
+nav a{color:white;text-decoration:none;padding:13px 10px;font-weight:bold;font-size:13px}
+nav a:hover{background:#e9a52e;color:#451900}
+.hero{min-height:430px;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 15px;color:white;background:linear-gradient(#37140099,#371400bb),url('https://images.unsplash.com/photo-1604608672516-7b7c7a9c1f9b?auto=format&fit=crop&w=1400&q=85') center/cover}
+.hero h2{font-size:36px;color:#ffe29a}
+.hero p{font-size:18px;line-height:1.8}
+.container{max-width:1100px;margin:auto;padding:15px}
+.card{background:white;padding:22px;margin:20px 0;border-radius:16px;box-shadow:0 5px 20px #00000012;border-bottom:3px solid #e9a52e}
+.section-title{text-align:center;color:#a64b00;font-size:26px;margin:15px 0 25px}
+.section-title:after{content:"";display:block;width:75px;height:4px;background:#e9a52e;margin:12px auto;border-radius:10px}
+.btn{display:inline-block;background:linear-gradient(45deg,#e99b13,#ffe29a);color:#512000;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold;margin:7px 3px;border:0;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+textarea{min-height:85px;resize:vertical}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.feature{text-align:center;background:#fff8e8;padding:20px;border-radius:13px;box-shadow:0 3px 12px #0001}
+.feature h3{color:#a64b00}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.box{background:linear-gradient(135deg,#fff1c9,#ffe2a0);padding:17px;border-radius:12px;text-align:center}
+.box h3{font-size:15px;color:#8c3b00}
+.box p{font-size:24px;font-weight:bold;margin:9px 0}
+.item{padding:14px 0;border-bottom:1px solid #eee}
+.small{font-size:13px;color:#777}
+.action{width:auto;padding:9px 15px;margin:6px 4px;border:0;border-radius:7px;color:white;cursor:pointer}
+.edit{background:#1976d2}
+.delete{background:#c62828}
+.logout{background:#555}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.gallery-grid .item{background:white;padding:12px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.gallery-grid img{width:100%;max-height:280px;object-fit:contain;border-radius:9px}
+.member-card{background:#fff8e8;padding:18px;border-radius:13px;text-align:center;box-shadow:0 3px 12px #0001;overflow-wrap:anywhere}
+.member-card h3{color:#a64b00;margin:8px}
+.member-id{display:inline-block;background:#ffe3a5;padding:6px 12px;border-radius:20px;font-weight:bold}
+.member-photo{width:125px;height:125px;border-radius:50%;object-fit:cover;border:4px solid #e9a52e;margin:8px auto}
+.countdown{background:linear-gradient(120deg,#702900,#bd6500,#f2ae30);color:white;text-align:center;padding:30px 15px;border-radius:16px}
+.countdown h2{color:#ffe29a}
+.location-box{text-align:center;padding:25px;background:#fff8e8;border-radius:12px}
+.notice-box{background:#fff3d6;padding:18px;border-radius:12px;line-height:1.8}
+footer{background:#542000;color:white;text-align:center;padding:28px 12px;line-height:2;margin-top:30px}
+.status{font-size:14px;margin:8px 0;color:#267326}
+hr{border:0;border-top:1px solid #eee;margin:25px 0}
+
+/* ID CARD */
+.id-card{
+width:320px;
+max-width:100%;
+margin:15px auto;
+padding:15px;
+border:3px solid #a64b00;
+border-radius:15px;
+background:linear-gradient(135deg,#fff8e8,#ffe6b2);
+text-align:center;
+box-shadow:0 4px 15px #0002;
+}
+.id-card h3{color:#8c3b00;font-size:17px;margin:5px}
+.id-card h4{margin:5px;color:#a64b00}
+.id-card img{
+width:105px;height:105px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #b66a16;
+margin:10px;
+}
+.id-card p{font-size:13px;margin:6px}
+.id-card .id-footer{border-top:1px solid #bd8a43;padding-top:8px;margin-top:10px;font-size:11px}
+
+@media(max-width:600px){
+header h1{font-size:21px}
+.hero h2{font-size:28px}
+nav a{padding:10px 7px;font-size:12px}
+.section-title{font-size:22px}
+.container{padding:9px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>नवयुवक सरस्वती पूजा समिति</h1>
-<h2 style="color:white">ग्यासपुर</h2>
-<p>स्थान: पंचायत भवन, ग्यासपुर</p>
+<h1>🌺 नवयुवक सरस्वती पूजा समिति 🌺</h1>
+<h2 style="color:white;margin-top:8px">ग्यासपुर</h2>
+<p>📍 पंचायत भवन, ग्यासपुर</p>
+<p>माँ सरस्वती की कृपा सदैव बनी रहे 🙏</p>
 </header>
+
 <nav>
-<a href="#home">होम</a><a href="#account">हिसाब</a><a href="#gallery">फोटो गैलरी</a><a href="#admin">Admin Login</a>
+<a href="#home">होम</a>
+<a href="#about">परिचय</a>
+<a href="#countdown">Countdown</a>
+<a href="#account">हिसाब</a>
+<a href="#gallery">गैलरी</a>
+<a href="#members">सदस्य</a>
+<a href="#notice">सूचनाएँ</a>
+<a href="#location">लोकेशन</a>
+<a href="#admin">Admin</a>
 </nav>
+
+<section class="hero" id="hero">
+<div>
+<h2>🙏 जय माँ सरस्वती 🙏</h2>
+<p>नवयुवक सरस्वती पूजा समिति, ग्यासपुर में आपका हार्दिक स्वागत है।</p>
+<a href="#about" class="btn">हमारे बारे में</a>
+<a href="#location" class="btn">पूजा स्थल देखें</a>
+</div>
+</section>
+
 <div class="container">
-<section id="home" class="card">
-<h2>माँ सरस्वती पूजा में आपका स्वागत है 🙏</h2>
-<p>नवयुवक सरस्वती पूजा समिति, ग्यासपुर की वेबसाइट पर आपका स्वागत है।</p>
-<p>जय माँ सरस्वती 🙏</p>
+
+<section id="about" class="card">
+<h2 class="section-title">🌺 समिति का परिचय</h2>
+<p style="text-align:center;line-height:2">
+नवयुवक सरस्वती पूजा समिति, ग्यासपुर एक सामाजिक एवं धार्मिक समिति है।
+हमारा उद्देश्य माँ सरस्वती की आराधना, शिक्षा, संस्कृति और सामाजिक एकता को बढ़ावा देना है।
+हम सभी मिलकर प्रत्येक वर्ष माँ सरस्वती की पूजा एवं सांस्कृतिक कार्यक्रमों का आयोजन करते हैं।
+</p>
+</section>
+
+<section id="countdown" class="card">
+<div class="countdown">
+<h2>⏳ माँ सरस्वती पूजा काउंटडाउन</h2>
+<div class="summary">
+<div class="box"><h3>दिन</h3><p id="days">00</p></div>
+<div class="box"><h3>घंटे</h3><p id="hours">00</p></div>
+<div class="box"><h3>मिनट</h3><p id="minutes">00</p></div>
+<div class="box"><h3>सेकंड</h3><p id="seconds">00</p></div>
+</div>
+<p id="countdownMessage">पूजा की तारीख जल्द घोषित होगी।</p>
+</div>
+</section>
+
+<section class="card">
+<h2 class="section-title">✨ हमारी विशेषताएँ</h2>
+<div class="grid">
+<div class="feature"><div style="font-size:38px">🙏</div><h3>माँ सरस्वती पूजा</h3><p>भव्य पूजा एवं आराधना</p></div>
+<div class="feature"><div style="font-size:38px">🎭</div><h3>सांस्कृतिक कार्यक्रम</h3><p>संगीत एवं सांस्कृतिक आयोजन</p></div>
+<div class="feature"><div style="font-size:38px">👥</div><h3>समिति सदस्य</h3><p>सदस्यों की जानकारी</p></div>
+<div class="feature"><div style="font-size:38px">📸</div><h3>फोटो गैलरी</h3><p>यादगार तस्वीरें</p></div>
+</div>
 </section>
 
 <section id="account" class="card">
-<h2>समिति का आय-व्यय विवरण</h2>
+<h2 class="section-title">💰 समिति का आय-व्यय विवरण</h2>
 <div class="summary">
 <div class="box"><h3>शुरुआती राशि</h3><p id="openingTotal">₹0</p></div>
 <div class="box"><h3>कुल चंदा</h3><p id="donationTotal">₹0</p></div>
 <div class="box"><h3>कुल खर्च</h3><p id="expenseTotal">₹0</p></div>
 <div class="box"><h3>बाकी राशि</h3><p id="balance">₹0</p></div>
 </div>
-<h2>लेन-देन की सूची</h2>
+<h3 style="color:#a64b00;margin-top:20px">लेन-देन की सूची</h3>
 <div id="transactionList">लोड हो रहा है...</div>
 </section>
 
 <section id="gallery" class="card">
-<h2>फोटो गैलरी</h2>
-<div id="galleryList">फोटो लोड हो रही हैं...</div>
+<h2 class="section-title">📸 फोटो गैलरी</h2>
+<div id="galleryList" class="gallery-grid">फोटो लोड हो रही हैं...</div>
+</section>
+
+<section id="members" class="card">
+<h2 class="section-title">👥 हमारी समिति के सदस्य</h2>
+<div id="membersList" class="grid">सदस्यों की जानकारी लोड हो रही है...</div>
+</section>
+
+<section id="notice" class="card">
+<h2 class="section-title">📢 सूचना बोर्ड</h2>
+<div class="notice-box">
+<h3>महत्वपूर्ण सूचना</h3>
+<p>नवयुवक सरस्वती पूजा समिति, ग्यासपुर की ओर से सभी श्रद्धालुओं का हार्दिक स्वागत है।</p>
+</div>
+</section>
+
+<section id="location" class="card">
+<h2 class="section-title">📍 हमारा पूजा स्थल</h2>
+<div class="location-box">
+<h2 id="publicLocationName" style="color:#a64b00">पंचायत भवन, ग्यासपुर</h2>
+<p id="publicLocationAddress">ग्यासपुर</p>
+<a id="mapButton" class="btn" href="https://www.google.com/maps/search/?api=1&query=Panchayat+Bhawan+Gyaspur" target="_blank" rel="noopener">📍 Google Maps पर देखें</a>
+</div>
 </section>
 
 <section id="admin" class="card">
-<h2>Admin Login</h2>
-<div id="loginBox">
+<h2 class="section-title">🔐 Admin Login</h2>
+
+<div id="loginBox" style="max-width:500px;margin:auto">
 <input id="email" type="email" placeholder="Admin Gmail">
 <input id="password" type="password" placeholder="Password">
-<button id="loginButton">Login करें</button>
+<button class="btn" id="loginButton">Login करें</button>
 <p id="loginMessage"></p>
 </div>
 
 <div id="adminBox" class="hidden">
-<h2>हिसाब जोड़ें</h2>
+
+<h2 style="color:#a64b00">👑 Admin Dashboard</h2>
+
+<hr>
+<h2>🖼️ वेबसाइट Background Photo बदलें</h2>
+<input id="backgroundFile" type="file" accept="image/*">
+<button class="btn" id="saveBackground">Background Photo सेव करें</button>
+<button class="action delete" id="resetBackground">पुरानी Background हटाएँ</button>
+<p id="backgroundMessage" class="status"></p>
+
+<!-- MEMBER MANAGEMENT WITH PHOTO -->
+
+<hr>
+<h2>👥 समिति सदस्य जोड़ें</h2>
+
+<label>सदस्य की फोटो चुनें *</label>
+<input id="memberPhoto" type="file" accept="image/*">
+
+<div id="memberPhotoPreview"></div>
+
+<input id="memberName" placeholder="सदस्य का पूरा नाम">
+<input id="memberId" placeholder="सदस्य ID जैसे NSPS001">
+<input id="memberRole" placeholder="समिति में पद जैसे अध्यक्ष, सचिव, सदस्य">
+<input id="memberPhone" type="tel" placeholder="मोबाइल नंबर">
+<textarea id="memberInfo" placeholder="सदस्य का पूरा पता और जानकारी"></textarea>
+
+<button class="btn" id="saveMember">सदस्य सेव करें</button>
+<button class="action delete" id="cancelMemberEdit" style="display:none">Edit रद्द करें</button>
+
+<p id="memberMessage" class="status"></p>
+
+<h3 style="color:#a64b00">सदस्य सूची प्रबंधन</h3>
+<div id="adminMembersList"></div>
+
+<hr>
+<h2>💰 हिसाब जोड़ें</h2>
 <select id="type">
 <option value="opening">शुरुआती राशि</option>
 <option value="donation">चंदा</option>
@@ -82,195 +246,1067 @@ footer{background:#9b3d00;color:white;text-align:center;padding:20px;margin-top:
 <input id="description" placeholder="विवरण">
 <input id="amount" type="number" placeholder="राशि">
 <input id="date" type="date">
-<button id="saveTransaction">हिसाब सेव करें</button>
-<p id="transactionMessage"></p>
+<button class="btn" id="saveTransaction">हिसाब सेव करें</button>
+<p id="transactionMessage" class="status"></p>
+
 <hr>
-<h2>मोबाइल Gallery से फोटो जोड़ें</h2>
+<h2>📍 Location Manager</h2>
+<input id="locationName" placeholder="स्थान का नाम">
+<input id="locationAddress" placeholder="पूरा पता">
+<input id="locationMap" placeholder="Google Maps Link">
+<button class="btn" id="saveLocation">Location सेव करें</button>
+<p id="locationMessage" class="status"></p>
+
+<hr>
+<h2>⏳ पूजा की तारीख सेट करें</h2>
+<input id="pujaDateInput" type="date">
+<button class="btn" id="savePujaDate">Countdown तारीख सेव करें</button>
+<p id="pujaDateMessage" class="status"></p>
+
+<hr>
+<h2>📸 फोटो गैलरी में फोटो जोड़ें</h2>
 <input id="photoTitle" placeholder="फोटो का नाम">
-<label for="photoFile">मोबाइल से फोटो चुनें:</label>
 <input id="photoFile" type="file" accept="image/*">
-<p class="small">फोटो अपने आप छोटी करके सेव होगी। एक बार में एक फोटो चुनें।</p>
-<button id="savePhoto">फोटो सेव करें</button>
-<p id="photoMessage"></p>
-<button class="logout" id="logoutButton">Logout करें</button>
+<button class="btn" id="savePhoto">फोटो सेव करें</button>
+<p id="photoMessage" class="status"></p>
+
+<hr>
+<button class="btn logout" id="logoutButton">Logout करें</button>
+
 </div>
 </section>
 </div>
+
 <footer>
+<h2>🌺 जय माँ सरस्वती 🌺</h2>
 <p>नवयुवक सरस्वती पूजा समिति, ग्यासपुर</p>
-<p>जय माँ सरस्वती 🙏</p>
+<p>📍 पंचायत भवन, ग्यासपुर</p>
+<p>© 2026-27 All Rights Reserved</p>
 </footer>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,addDoc,onSnapshot,doc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+getFirestore,collection,addDoc,onSnapshot,doc,
+updateDoc,deleteDoc,setDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyDErrOiQhdFdkAt7nBjSCHcq-Uet8SDWeM",
- authDomain:"navyuvak-saraswati-puja-142f2.firebaseapp.com",
- projectId:"navyuvak-saraswati-puja-142f2",
- storageBucket:"navyuvak-saraswati-puja-142f2.firebasestorage.app",
- messagingSenderId:"1023816367681",
- appId:"1:1023816367681:web:9822012c87e32bfd8d90c0"
+apiKey:"AIzaSyDErrOiQhdFdkAt7nBjSCHcq-Uet8SDWeM",
+authDomain:"navyuvak-saraswati-puja-142f2.firebaseapp.com",
+projectId:"navyuvak-saraswati-puja-142f2",
+storageBucket:"navyuvak-saraswati-puja-142f2.firebasestorage.app",
+messagingSenderId:"1023816367681",
+appId:"1:1023816367681:web:9822012c87e32bfd8d90c0"
 };
+
 const ADMIN_EMAIL="ayushraj9828@gmail.com";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+
 const $=id=>document.getElementById(id);
-let currentUser=null,transactions=[],gallery=[],editingTransaction=null,editingPhoto=null;
+
+let currentUser=null;
+let transactions=[];
+let gallery=[];
+let members=[];
+let editingTransaction=null;
+let editingPhoto=null;
+let editingMember=null;
+let pujaDate="";
+
+function isAdmin(){
+return currentUser && currentUser.email &&
+currentUser.email.toLowerCase()===ADMIN_EMAIL;
+}
+
+/* IMAGE COMPRESSION */
+
+function compressImage(file,maxLength=400000){
+
+return new Promise((resolve,reject)=>{
+
+if(!file || !file.type.startsWith("image/")){
+reject(new Error("कृपया सही फोटो चुनें।"));
+return;
+}
+
+const reader=new FileReader();
+
+reader.onerror=()=>reject(new Error("फोटो पढ़ने में समस्या।"));
+
+reader.onload=()=>{
+
+const img=new Image();
+
+img.onerror=()=>reject(new Error("फोटो खुल नहीं रही है।"));
+
+img.onload=()=>{
+
+const maxSide=900;
+const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+
+const canvas=document.createElement("canvas");
+canvas.width=Math.max(1,Math.round(img.width*scale));
+canvas.height=Math.max(1,Math.round(img.height*scale));
+
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+let quality=.65;
+let data=canvas.toDataURL("image/jpeg",quality);
+
+while(data.length>maxLength && quality>.2){
+quality-=.08;
+data=canvas.toDataURL("image/jpeg",quality);
+}
+
+if(data.length>maxLength){
+reject(new Error("फोटो बहुत बड़ी है। छोटी फोटो चुनें।"));
+return;
+}
+
+resolve(data);
+
+};
+
+img.src=reader.result;
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+}
+
+/* LOGIN */
 
 $("loginButton").addEventListener("click",async()=>{
- const email=$("email").value.trim(),password=$("password").value;
- if(!email||!password){$("loginMessage").innerText="Gmail और Password भरें।";return;}
- $("loginButton").disabled=true;
- $("loginMessage").innerText="Login हो रहा है...";
- try{
-  if(email.toLowerCase()!==ADMIN_EMAIL)throw new Error("यह Admin Gmail नहीं है।");
-  await signInWithEmailAndPassword(auth,email,password);
-  $("loginMessage").innerText="Login सफल हुआ!";
- }catch(error){$("loginMessage").innerText="Login नहीं हुआ: "+error.message;}
- $("loginButton").disabled=false;
+
+const email=$("email").value.trim();
+const password=$("password").value;
+
+if(!email||!password){
+$("loginMessage").innerText="Gmail और Password भरें।";
+return;
+}
+
+$("loginButton").disabled=true;
+$("loginMessage").innerText="Login हो रहा है...";
+
+try{
+
+if(email.toLowerCase()!==ADMIN_EMAIL){
+throw new Error("यह Admin Gmail नहीं है।");
+}
+
+await signInWithEmailAndPassword(auth,email,password);
+
+$("loginMessage").innerText="Login सफल हुआ!";
+
+}catch(error){
+
+$("loginMessage").innerText="Login नहीं हुआ: "+error.message;
+
+}
+
+$("loginButton").disabled=false;
+
 });
+
+/* AUTH */
 
 onAuthStateChanged(auth,user=>{
- currentUser=user;
- if(user&&user.email.toLowerCase()===ADMIN_EMAIL){
-  $("loginBox").classList.add("hidden");$("adminBox").classList.remove("hidden");
- }else{$("loginBox").classList.remove("hidden");$("adminBox").classList.add("hidden");}
- renderTransactions();renderGallery();
-});
-$("logoutButton").addEventListener("click",async()=>{
- try{await signOut(auth);$("loginMessage").innerText="Logout सफल हुआ।";}
- catch(error){alert(error.message);}
+
+currentUser=user;
+
+if(isAdmin()){
+$("loginBox").classList.add("hidden");
+$("adminBox").classList.remove("hidden");
+}else{
+$("loginBox").classList.remove("hidden");
+$("adminBox").classList.add("hidden");
+}
+
+renderTransactions();
+renderGallery();
+renderMembers();
+
 });
 
+/* LOGOUT */
+
+$("logoutButton").addEventListener("click",async()=>{
+try{
+await signOut(auth);
+$("loginMessage").innerText="Logout सफल हुआ।";
+}catch(error){alert(error.message);}
+});
+
+/* TRANSACTIONS */
+
 $("saveTransaction").addEventListener("click",async()=>{
- if(!currentUser){alert("पहले Admin Login करें।");return;}
- const type=$("type").value,person=$("person").value.trim(),description=$("description").value.trim();
- const amount=Number($("amount").value),date=$("date").value;
- if(!amount||amount<=0||!date){alert("सही राशि और तारीख भरें।");return;}
- const data={type,person,description,amount,date,createdAt:Date.now()};
- try{
-  if(editingTransaction){await updateDoc(doc(db,"transactions",editingTransaction),data);editingTransaction=null;$("saveTransaction").innerText="हिसाब सेव करें";}
-  else{await addDoc(collection(db,"transactions"),data);}
-  $("person").value="";$("description").value="";$("amount").value="";$("date").value="";
-  $("transactionMessage").innerText="हिसाब सेव हो गया।";
- }catch(error){$("transactionMessage").innerText="Error: "+error.message;}
+
+if(!isAdmin()){alert("पहले Admin Login करें।");return;}
+
+const type=$("type").value;
+const person=$("person").value.trim();
+const description=$("description").value.trim();
+const amount=Number($("amount").value);
+const date=$("date").value;
+
+if(!amount||amount<=0||!date){
+alert("सही राशि और तारीख भरें।");
+return;
+}
+
+const data={type,person,description,amount,date,createdAt:Date.now()};
+
+try{
+
+if(editingTransaction){
+await updateDoc(doc(db,"transactions",editingTransaction),data);
+editingTransaction=null;
+$("saveTransaction").innerText="हिसाब सेव करें";
+}else{
+await addDoc(collection(db,"transactions"),data);
+}
+
+$("person").value="";
+$("description").value="";
+$("amount").value="";
+$("date").value="";
+$("transactionMessage").innerText="हिसाब सेव हो गया।";
+
+}catch(error){
+$("transactionMessage").innerText="Error: "+error.message;
+}
+
 });
 
 onSnapshot(collection(db,"transactions"),snapshot=>{
- transactions=[];snapshot.forEach(item=>transactions.push({id:item.id,...item.data()}));
- transactions.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
- renderTransactions();
-},error=>{$("transactionList").innerText="हिसाब लोड नहीं हुआ: "+error.message;});
+
+transactions=[];
+snapshot.forEach(item=>transactions.push({id:item.id,...item.data()}));
+transactions.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+renderTransactions();
+
+},error=>{
+$("transactionList").innerText="हिसाब लोड नहीं हुआ: "+error.message;
+});
 
 function renderTransactions(){
- let opening=0,donation=0,expense=0;
- transactions.forEach(t=>{
-  if(t.type==="opening")opening+=Number(t.amount||0);
-  if(t.type==="donation")donation+=Number(t.amount||0);
-  if(t.type==="expense")expense+=Number(t.amount||0);
- });
- $("openingTotal").innerText="₹"+opening;$("donationTotal").innerText="₹"+donation;
- $("expenseTotal").innerText="₹"+expense;$("balance").innerText="₹"+(opening+donation-expense);
- const list=$("transactionList");list.innerHTML="";
- if(!transactions.length){list.innerText="अभी कोई हिसाब उपलब्ध नहीं है।";return;}
- transactions.forEach(t=>{
-  const div=document.createElement("div");div.className="item";
-  const name=t.type==="opening"?"शुरुआती राशि":t.type==="donation"?"चंदा":"खर्च";
-  const h=document.createElement("b");h.textContent=name;
-  const p=document.createElement("p");p.textContent=(t.person||"")+" | "+(t.description||"")+" | ₹"+Number(t.amount||0);
-  const d=document.createElement("div");d.className="small";d.textContent=t.date||"";
-  div.append(h,p,d);
-  if(currentUser&&currentUser.email.toLowerCase()===ADMIN_EMAIL){
-   const e=document.createElement("button");e.className="edit";e.textContent="Edit";
-   e.onclick=()=>{$("type").value=t.type||"donation";$("person").value=t.person||"";$("description").value=t.description||"";$("amount").value=t.amount||"";$("date").value=t.date||"";editingTransaction=t.id;$("saveTransaction").innerText="Update करें";$("admin").scrollIntoView();};
-   const del=document.createElement("button");del.className="delete";del.textContent="Delete";
-   del.onclick=async()=>{if(confirm("क्या यह हिसाब Delete करना चाहते हैं?")){try{await deleteDoc(doc(db,"transactions",t.id));}catch(error){alert(error.message);}}};
-   div.append(e,del);
-  }
-  list.appendChild(div);
- });
+
+let opening=0,donation=0,expense=0;
+
+transactions.forEach(t=>{
+if(t.type==="opening")opening+=Number(t.amount||0);
+if(t.type==="donation")donation+=Number(t.amount||0);
+if(t.type==="expense")expense+=Number(t.amount||0);
+});
+
+$("openingTotal").innerText="₹"+opening;
+$("donationTotal").innerText="₹"+donation;
+$("expenseTotal").innerText="₹"+expense;
+$("balance").innerText="₹"+(opening+donation-expense);
+
+const list=$("transactionList");
+list.innerHTML="";
+
+if(!transactions.length){
+list.innerText="अभी कोई हिसाब उपलब्ध नहीं है।";
+return;
 }
 
-// फोटो को JPEG में छोटा करता है ताकि Firestore की 1 MiB document सीमा के अंदर रहे।
-function compressImage(file){
- return new Promise((resolve,reject)=>{
-  if(!file||!file.type.startsWith("image/")){reject(new Error("कृपया फोटो फाइल चुनें।"));return;}
-  const reader=new FileReader();
-  reader.onerror=()=>reject(new Error("फोटो पढ़ी नहीं जा सकी।"));
-  reader.onload=()=>{
-   const img=new Image();
-   img.onerror=()=>reject(new Error("यह फोटो खुल नहीं रही है।"));
-   img.onload=()=>{
-    const maxSide=1000,scale=Math.min(1,maxSide/Math.max(img.width,img.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.max(1,Math.round(img.width*scale));
-    canvas.height=Math.max(1,Math.round(img.height*scale));
-    const ctx=canvas.getContext("2d");
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    let quality=0.72,data=canvas.toDataURL("image/jpeg",quality);
-    while(data.length>760000&&quality>0.35){
-     quality-=0.08;data=canvas.toDataURL("image/jpeg",quality);
-    }
-    if(data.length>900000){reject(new Error("यह फोटो बहुत बड़ी है। कृपया छोटी फोटो चुनें।"));return;}
-    resolve(data);
-   };
-   img.src=reader.result;
-  };
-  reader.readAsDataURL(file);
- });
+transactions.forEach(t=>{
+
+const div=document.createElement("div");
+div.className="item";
+
+const h=document.createElement("b");
+h.textContent=t.type==="opening"?"शुरुआती राशि":t.type==="donation"?"चंदा":"खर्च";
+
+const p=document.createElement("p");
+p.textContent=(t.person||"")+" | "+(t.description||"")+" | ₹"+Number(t.amount||0);
+
+const d=document.createElement("small");
+d.textContent=t.date||"";
+
+div.append(h,p,d);
+
+if(isAdmin()){
+
+const e=document.createElement("button");
+e.className="action edit";
+e.textContent="Edit";
+
+e.onclick=()=>{
+$("type").value=t.type||"donation";
+$("person").value=t.person||"";
+$("description").value=t.description||"";
+$("amount").value=t.amount||"";
+$("date").value=t.date||"";
+editingTransaction=t.id;
+$("saveTransaction").innerText="Update करें";
+$("admin").scrollIntoView();
+};
+
+const del=document.createElement("button");
+del.className="action delete";
+del.textContent="Delete";
+
+del.onclick=async()=>{
+if(confirm("क्या यह हिसाब Delete करना चाहते हैं?")){
+try{await deleteDoc(doc(db,"transactions",t.id));}
+catch(error){alert(error.message);}
 }
+};
+
+div.append(e,del);
+}
+
+list.appendChild(div);
+
+});
+
+}
+
+/* GALLERY */
 
 $("savePhoto").addEventListener("click",async()=>{
- if(!currentUser){alert("पहले Admin Login करें।");return;}
- const title=$("photoTitle").value.trim(),file=$("photoFile").files[0];
- if(!title){$("photoMessage").innerText="फोटो का नाम लिखें।";return;}
- if(!file&&!editingPhoto){$("photoMessage").innerText="पहले मोबाइल से फोटो चुनें।";return;}
- const button=$("savePhoto");button.disabled=true;$("photoMessage").innerText="फोटो छोटी करके सेव हो रही है...";
- try{
-  const data={title,createdAt:Date.now()};
-  if(file)data.imageData=await compressImage(file);
-  if(editingPhoto){
-   if(!file){const old=gallery.find(p=>p.id===editingPhoto);if(old){if(old.imageData)data.imageData=old.imageData;if(old.url)data.url=old.url;}}
-   await updateDoc(doc(db,"gallery",editingPhoto),data);
-   editingPhoto=null;button.innerText="फोटो सेव करें";
-  }else{await addDoc(collection(db,"gallery"),data);}
-  $("photoTitle").value="";$("photoFile").value="";
-  $("photoMessage").innerText="फोटो सफलतापूर्वक सेव हो गई।";
- }catch(error){$("photoMessage").innerText="फोटो सेव नहीं हुई: "+error.message;}
- button.disabled=false;
+
+if(!isAdmin()){alert("पहले Admin Login करें।");return;}
+
+const title=$("photoTitle").value.trim();
+const file=$("photoFile").files[0];
+
+if(!title){$("photoMessage").innerText="फोटो का नाम लिखें।";return;}
+if(!file&&!editingPhoto){$("photoMessage").innerText="फोटो चुनें।";return;}
+
+$("savePhoto").disabled=true;
+$("photoMessage").innerText="फोटो सेव हो रही है...";
+
+try{
+
+const data={title,createdAt:Date.now()};
+
+if(file)data.imageData=await compressImage(file,400000);
+
+if(editingPhoto){
+
+if(!file){
+const old=gallery.find(p=>p.id===editingPhoto);
+if(old&&old.imageData)data.imageData=old.imageData;
+if(old&&old.url)data.url=old.url;
+}
+
+await updateDoc(doc(db,"gallery",editingPhoto),data);
+editingPhoto=null;
+$("savePhoto").innerText="फोटो सेव करें";
+
+}else{
+
+await addDoc(collection(db,"gallery"),data);
+
+}
+
+$("photoTitle").value="";
+$("photoFile").value="";
+$("photoMessage").innerText="फोटो सेव हो गई।";
+
+}catch(error){
+$("photoMessage").innerText="Error: "+error.message;
+}
+
+$("savePhoto").disabled=false;
+
 });
 
 onSnapshot(collection(db,"gallery"),snapshot=>{
- gallery=[];snapshot.forEach(item=>gallery.push({id:item.id,...item.data()}));
- gallery.sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
- renderGallery();
-},error=>{$("galleryList").innerText="फोटो लोड नहीं हुई: "+error.message;});
+
+gallery=[];
+snapshot.forEach(item=>gallery.push({id:item.id,...item.data()}));
+gallery.sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
+renderGallery();
+
+},error=>{
+$("galleryList").innerText="फोटो लोड नहीं हुई: "+error.message;
+});
 
 function renderGallery(){
- const list=$("galleryList");list.innerHTML="";
- if(!gallery.length){list.innerText="अभी कोई फोटो नहीं जोड़ी गई है।";return;}
- gallery.forEach(photo=>{
-  const div=document.createElement("div");div.className="item";
-  const title=document.createElement("h3");title.textContent=photo.title||"फोटो";
-  const img=document.createElement("img");img.alt=photo.title||"समिति की फोटो";
-  if(photo.imageData)img.src=photo.imageData;else if(photo.url)img.src=photo.url;
-  else img.alt="इस पुरानी फोटो का लिंक उपलब्ध नहीं है।";
-  img.onerror=()=>{img.alt="फोटो नहीं खुल रही है।";};
-  div.append(title,img);
-  if(currentUser&&currentUser.email.toLowerCase()===ADMIN_EMAIL){
-   const e=document.createElement("button");e.className="edit";e.textContent="Edit";
-   e.onclick=()=>{$("photoTitle").value=photo.title||"";$("photoFile").value="";editingPhoto=photo.id;$("savePhoto").innerText="फोटो Update करें";$("admin").scrollIntoView();};
-   const del=document.createElement("button");del.className="delete";del.textContent="Delete";
-   del.onclick=async()=>{if(confirm("क्या यह फोटो Delete करना चाहते हैं?")){try{await deleteDoc(doc(db,"gallery",photo.id));}catch(error){alert(error.message);}}};
-   div.append(e,del);
-  }
-  list.appendChild(div);
- });
+
+const list=$("galleryList");
+list.innerHTML="";
+
+if(!gallery.length){
+list.innerText="अभी कोई फोटो नहीं जोड़ी गई है।";
+return;
 }
+
+gallery.forEach(photo=>{
+
+const div=document.createElement("div");
+div.className="item";
+
+const title=document.createElement("h3");
+title.textContent=photo.title||"फोटो";
+
+const img=document.createElement("img");
+img.alt=photo.title||"समिति की फोटो";
+
+if(photo.imageData)img.src=photo.imageData;
+else if(photo.url)img.src=photo.url;
+
+div.append(title,img);
+
+if(isAdmin()){
+
+const edit=document.createElement("button");
+edit.className="action edit";
+edit.textContent="Edit";
+edit.onclick=()=>{
+$("photoTitle").value=photo.title||"";
+$("photoFile").value="";
+editingPhoto=photo.id;
+$("savePhoto").innerText="फोटो Update करें";
+$("admin").scrollIntoView();
+};
+
+const del=document.createElement("button");
+del.className="action delete";
+del.textContent="Delete";
+del.onclick=async()=>{
+if(confirm("क्या फोटो Delete करना चाहते हैं?")){
+try{await deleteDoc(doc(db,"gallery",photo.id));}
+catch(error){alert(error.message);}
+}
+};
+
+div.append(edit,del);
+}
+
+list.appendChild(div);
+
+});
+
+}
+
+/* BACKGROUND PHOTO */
+
+onSnapshot(doc(db,"settings","background"),snapshot=>{
+
+if(snapshot.exists()){
+const data=snapshot.data();
+if(data.imageData)applyBackground(data.imageData);
+}
+
+},error=>console.log(error.message));
+
+function applyBackground(imageData){
+
+$("hero").style.backgroundImage=
+"linear-gradient(#37140088,#371400aa),url('"+imageData+"')";
+
+}
+
+$("saveBackground").addEventListener("click",async()=>{
+
+if(!isAdmin()){alert("पहले Admin Login करें।");return;}
+
+const file=$("backgroundFile").files[0];
+
+if(!file){
+$("backgroundMessage").innerText="पहले फोटो चुनें।";
+return;
+}
+
+$("saveBackground").disabled=true;
+$("backgroundMessage").innerText="Background सेव हो रही है...";
+
+try{
+
+const imageData=await compressImage(file,400000);
+
+await setDoc(doc(db,"settings","background"),{
+imageData,updatedAt:Date.now()
+});
+
+applyBackground(imageData);
+$("backgroundFile").value="";
+$("backgroundMessage").innerText="Background Photo सेव हो गई!";
+
+}catch(error){
+
+$("backgroundMessage").innerText="Error: "+error.message;
+
+}
+
+$("saveBackground").disabled=false;
+
+});
+
+$("resetBackground").addEventListener("click",async()=>{
+
+if(!isAdmin())return;
+
+if(!confirm("क्या Background Photo हटाना चाहते हैं?"))return;
+
+try{
+
+await deleteDoc(doc(db,"settings","background"));
+
+$("hero").style.backgroundImage=
+"linear-gradient(#37140099,#371400bb),url('https://images.unsplash.com/photo-1604608672516-7b7c7a9c1f9b?auto=format&fit=crop&w=1400&q=85')";
+
+$("backgroundMessage").innerText="पुरानी Background हट गई।";
+
+}catch(error){
+$("backgroundMessage").innerText="Error: "+error.message;
+}
+
+});
+
+/* MEMBER PHOTO PREVIEW */
+
+$("memberPhoto").addEventListener("change",async()=>{
+
+const file=$("memberPhoto").files[0];
+
+if(!file)return;
+
+try{
+
+const image=await compressImage(file,300000);
+
+$("memberPhotoPreview").innerHTML="";
+
+const img=document.createElement("img");
+img.src=image;
+img.className="member-photo";
+
+$("memberPhotoPreview").appendChild(img);
+
+}catch(error){
+
+$("memberMessage").innerText=error.message;
+
+}
+
+});
+
+/* SAVE MEMBER WITH PHOTO */
+
+$("saveMember").addEventListener("click",async()=>{
+
+if(!isAdmin()){alert("पहले Admin Login करें।");return;}
+
+const name=$("memberName").value.trim();
+const memberId=$("memberId").value.trim();
+const role=$("memberRole").value.trim();
+const phone=$("memberPhone").value.trim();
+const info=$("memberInfo").value.trim();
+const file=$("memberPhoto").files[0];
+
+if(!name||!memberId||!role){
+$("memberMessage").innerText="नाम, सदस्य ID और पद जरूर भरें।";
+return;
+}
+
+if(!file&&!editingMember){
+$("memberMessage").innerText="सदस्य की फोटो जरूर चुनें।";
+return;
+}
+
+const duplicate=members.find(m=>
+String(m.memberId||"").toLowerCase()===memberId.toLowerCase() &&
+m.id!==editingMember
+);
+
+if(duplicate){
+$("memberMessage").innerText="यह Member ID पहले से मौजूद है।";
+return;
+}
+
+$("saveMember").disabled=true;
+$("memberMessage").innerText="सदस्य की जानकारी सेव हो रही है...";
+
+try{
+
+let photoData=null;
+
+if(file){
+photoData=await compressImage(file,300000);
+}else if(editingMember){
+const old=members.find(m=>m.id===editingMember);
+photoData=old?old.photoData:null;
+}
+
+const data={
+name,
+memberId,
+role,
+phone,
+info,
+photoData,
+updatedAt:Date.now()
+};
+
+if(editingMember){
+
+await updateDoc(doc(db,"members",editingMember),data);
+
+editingMember=null;
+
+$("saveMember").innerText="सदस्य सेव करें";
+$("cancelMemberEdit").style.display="none";
+
+}else{
+
+data.createdAt=Date.now();
+
+await addDoc(collection(db,"members"),data);
+
+}
+
+clearMemberForm();
+
+$("memberMessage").innerText="सदस्य की फोटो और जानकारी सफलतापूर्वक सेव हो गई!";
+
+}catch(error){
+
+$("memberMessage").innerText="Error: "+error.message;
+
+}
+
+$("saveMember").disabled=false;
+
+});
+
+function clearMemberForm(){
+
+$("memberName").value="";
+$("memberId").value="";
+$("memberRole").value="";
+$("memberPhone").value="";
+$("memberInfo").value="";
+$("memberPhoto").value="";
+$("memberPhotoPreview").innerHTML="";
+
+}
+
+/* CANCEL MEMBER EDIT */
+
+$("cancelMemberEdit").addEventListener("click",()=>{
+
+editingMember=null;
+clearMemberForm();
+
+$("saveMember").innerText="सदस्य सेव करें";
+$("cancelMemberEdit").style.display="none";
+$("memberMessage").innerText="Edit रद्द कर दिया गया।";
+
+});
+
+/* MEMBER DATABASE */
+
+onSnapshot(collection(db,"members"),snapshot=>{
+
+members=[];
+
+snapshot.forEach(item=>{
+members.push({id:item.id,...item.data()});
+});
+
+members.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
+
+renderMembers();
+
+},error=>{
+
+$("membersList").innerText="सदस्य लोड नहीं हुए: "+error.message;
+
+});
+
+/* MEMBER ID CARD PRINT */
+
+function printMemberCard(member){
+
+const photo=member.photoData||"";
+
+const win=window.open("","_blank");
+
+if(!win){
+alert("कृपया Popup की अनुमति दें।");
+return;
+}
+
+const safe=value=>String(value||"")
+.replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+
+win.document.write(`
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Member ID Card</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+background:#fff8e8;
+}
+.card{
+width:330px;
+border:3px solid #a64b00;
+border-radius:15px;
+padding:18px;
+text-align:center;
+background:#fff3d6;
+}
+h2{font-size:18px;color:#8c3b00;margin:5px}
+h3{color:#a64b00;margin:5px}
+img{
+width:110px;
+height:110px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #bd7a20;
+}
+p{font-size:13px;margin:7px}
+.footer{
+border-top:1px solid #bd8a43;
+padding-top:10px;
+margin-top:12px;
+font-size:11px;
+}
+@media print{
+body{background:white}
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>🌺 नवयुवक सरस्वती पूजा समिति 🌺</h2>
+<h3>ग्यासपुर</h3>
+<img src="${photo}" alt="Member Photo">
+<h3>${safe(member.name)}</h3>
+<p><b>सदस्य ID:</b> ${safe(member.memberId)}</p>
+<p><b>पद:</b> ${safe(member.role)}</p>
+<p><b>मोबाइल:</b> ${safe(member.phone)}</p>
+<p><b>पता:</b> ${safe(member.info)}</p>
+<div class="footer">जय माँ सरस्वती 🙏</div>
+</div>
+<script>
+window.onload=()=>setTimeout(()=>window.print(),500);
+<\/script>
+</body>
+</html>
+`);
+
+win.document.close();
+
+}
+
+/* RENDER MEMBERS */
+
+function renderMembers(){
+
+const publicList=$("membersList");
+const adminList=$("adminMembersList");
+
+publicList.innerHTML="";
+adminList.innerHTML="";
+
+if(!members.length){
+
+publicList.innerText="अभी सदस्यों की जानकारी उपलब्ध नहीं है।";
+adminList.innerText="अभी कोई सदस्य नहीं जोड़ा गया है।";
+
+return;
+
+}
+
+members.forEach(member=>{
+
+/* PUBLIC MEMBER CARD */
+
+const card=document.createElement("div");
+card.className="member-card";
+
+const img=document.createElement("img");
+
+img.className="member-photo";
+img.alt=member.name||"सदस्य";
+
+img.src=member.photoData||
+"data:image/svg+xml,"+encodeURIComponent(
+'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="100%" height="100%" fill="#ffe3a5"/><text x="50%" y="55%" text-anchor="middle" font-size="40">👤</text></svg>'
+);
+
+const name=document.createElement("h3");
+name.textContent=member.name||"";
+
+const id=document.createElement("div");
+id.className="member-id";
+id.textContent="ID: "+(member.memberId||"");
+
+const role=document.createElement("p");
+role.textContent="पद: "+(member.role||"");
+
+const phone=document.createElement("p");
+phone.textContent=member.phone?"मोबाइल: "+member.phone:"";
+
+const info=document.createElement("p");
+info.textContent=member.info||"";
+
+const cardButton=document.createElement("button");
+cardButton.className="btn";
+cardButton.textContent="🪪 ID Card देखें / Print करें";
+
+cardButton.onclick=()=>printMemberCard(member);
+
+card.append(img,name,id,role,phone,info,cardButton);
+
+publicList.appendChild(card);
+
+/* ADMIN MANAGEMENT */
+
+if(isAdmin()){
+
+const row=document.createElement("div");
+row.className="item";
+
+const adminPhoto=document.createElement("img");
+adminPhoto.src=member.photoData||"";
+adminPhoto.style.width="65px";
+adminPhoto.style.height="65px";
+adminPhoto.style.objectFit="cover";
+adminPhoto.style.borderRadius="50%";
+
+const details=document.createElement("p");
+details.textContent=
+(member.name||"")+" | ID: "+(member.memberId||"")+" | "+(member.role||"");
+
+const edit=document.createElement("button");
+edit.className="action edit";
+edit.textContent="Edit";
+
+edit.onclick=()=>{
+
+$("memberName").value=member.name||"";
+$("memberId").value=member.memberId||"";
+$("memberRole").value=member.role||"";
+$("memberPhone").value=member.phone||"";
+$("memberInfo").value=member.info||"";
+
+$("memberPhoto").value="";
+$("memberPhotoPreview").innerHTML="";
+
+if(member.photoData){
+
+const img=document.createElement("img");
+img.src=member.photoData;
+img.className="member-photo";
+$("memberPhotoPreview").appendChild(img);
+
+}
+
+editingMember=member.id;
+
+$("saveMember").innerText="Update सदस्य";
+$("cancelMemberEdit").style.display="inline-block";
+
+$("admin").scrollIntoView();
+
+};
+
+const print=document.createElement("button");
+print.className="action edit";
+print.textContent="ID Card Print";
+print.onclick=()=>printMemberCard(member);
+
+const del=document.createElement("button");
+del.className="action delete";
+del.textContent="Delete";
+
+del.onclick=async()=>{
+
+if(confirm("क्या इस सदस्य की जानकारी Delete करना चाहते हैं?")){
+
+try{
+
+await deleteDoc(doc(db,"members",member.id));
+
+}catch(error){
+
+alert(error.message);
+
+}
+
+}
+
+};
+
+row.append(adminPhoto,details,edit,print,del);
+
+adminList.appendChild(row);
+
+}
+
+});
+
+}
+
+/* LOCATION */
+
+onSnapshot(doc(db,"settings","location"),snapshot=>{
+
+if(!snapshot.exists())return;
+
+const data=snapshot.data();
+
+$("publicLocationName").innerText=data.name||"पंचायत भवन, ग्यासपुर";
+$("publicLocationAddress").innerText=data.address||"ग्यासपुर";
+
+if(data.map)$("mapButton").href=data.map;
+
+$("locationName").value=data.name||"";
+$("locationAddress").value=data.address||"";
+$("locationMap").value=data.map||"";
+
+},error=>console.log(error.message));
+
+$("saveLocation").addEventListener("click",async()=>{
+
+if(!isAdmin())return;
+
+const name=$("locationName").value.trim();
+const address=$("locationAddress").value.trim();
+const map=$("locationMap").value.trim();
+
+if(!name||!address||!map){
+$("locationMessage").innerText="सभी जानकारी भरें।";
+return;
+}
+
+if(!/^https:\/\/(www\.)?(google\.com\/maps|maps\.app\.goo\.gl)\//i.test(map)){
+$("locationMessage").innerText="सही Google Maps लिंक डालें।";
+return;
+}
+
+try{
+
+await setDoc(doc(db,"settings","location"),{name,address,map});
+
+$("locationMessage").innerText="Location सेव हो गई।";
+
+}catch(error){
+
+$("locationMessage").innerText="Error: "+error.message;
+
+}
+
+});
+
+/* COUNTDOWN */
+
+onSnapshot(doc(db,"settings","puja"),snapshot=>{
+
+if(snapshot.exists()&&snapshot.data().date){
+
+pujaDate=snapshot.data().date;
+$("pujaDateInput").value=pujaDate;
+updateCountdown();
+
+}
+
+},error=>console.log(error.message));
+
+$("savePujaDate").addEventListener("click",async()=>{
+
+if(!isAdmin())return;
+
+const date=$("pujaDateInput").value;
+
+if(!date){
+$("pujaDateMessage").innerText="पूजा की तारीख चुनें।";
+return;
+}
+
+try{
+
+await setDoc(doc(db,"settings","puja"),{date});
+
+pujaDate=date;
+updateCountdown();
+
+$("pujaDateMessage").innerText="Countdown तारीख सेव हो गई।";
+
+}catch(error){
+
+$("pujaDateMessage").innerText="Error: "+error.message;
+
+}
+
+});
+
+function updateCountdown(){
+
+if(!pujaDate){
+
+$("countdownMessage").innerText="पूजा की तारीख जल्द घोषित होगी।";
+return;
+
+}
+
+const parts=pujaDate.split("-").map(Number);
+const target=new Date(parts[0],parts[1]-1,parts[2]).getTime();
+const diff=target-Date.now();
+
+if(diff<=0){
+
+$("days").innerText="00";
+$("hours").innerText="00";
+$("minutes").innerText="00";
+$("seconds").innerText="00";
+
+$("countdownMessage").innerText=
+"🌺 जय माँ सरस्वती! पूजा का शुभ दिन आ गया। 🌺";
+
+return;
+
+}
+
+$("days").innerText=Math.floor(diff/86400000);
+$("hours").innerText=Math.floor((diff%86400000)/3600000);
+$("minutes").innerText=Math.floor((diff%3600000)/60000);
+$("seconds").innerText=Math.floor((diff%60000)/1000);
+
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
 </script>
 </body>
 </html>
